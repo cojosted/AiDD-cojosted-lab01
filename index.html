@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Collin Stedman | Projects, Experience, and Education</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Welcome to my Homepage!</h1>
+      <p class="tagline">Collin Stedman — Projects, Experience, and Education</p>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <h2>Hi, I'm Collin Stedman</h2>
+          <p>I'm an alumnus from the Kelley School of Business, majoring in Management and Digital & Social Media Business Applications. I am currently pursuing my Master's in Information Systems at the Kelley School of Business MSIS program, aiming to hone my technical and management skills into a career in IT Project Management.</p>
+          <p>Browse the site to learn more about my background, projects, and how to contact me.</p>
+          <p class="contact-quick">Email: <a href="mailto:cojosted@iu.edu">cojosted@iu.edu</a></p>
+        </div>
+        <div class="intro-image">
+          <img src="images/Head-shot.jpg" alt="Professional headshot of Collin Stedman">
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights">
+      <h3>Quick Links</h3>
+      <div class="cards">
+        <a class="card" href="projects.html">
+          <h4>Projects</h4>
+          <p>Full-stack projects and team work—real-world systems and websites.</p>
+        </a>
+        <a class="card" href="resume.html">
+          <h4>Resume</h4>
+          <p>Education, experience, and skills — embedded for easy download.</p>
+        </a>
+        <a class="card" href="contact.html">
+          <h4>Contact</h4>
+          <p>Get in touch via email or LinkedIn; submit the contact form.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Collin Stedman. Built with HTML, CSS, and a little JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

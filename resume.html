@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resume — Collin Stedman</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Resume</h1>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="resume.html" class="active">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container resume-content">
+    <section>
+      <h2>Download or view my resume</h2>
+      <p><a href="Stedman_Collin_Resume.pdf" target="_blank" rel="noopener">Open Resume PDF</a> (also included in the repository)</p>
+
+      <div class="embed-resume">
+        <embed src="Stedman_Collin_Resume.pdf" type="application/pdf" width="100%" height="600px">
+        <p>If your browser cannot display PDFs, you can <a href="Stedman_Collin_Resume.pdf">download the PDF</a>.</p>
+      </div>
+
+      <h3>Quick skills summary</h3>
+      <ul>
+        <li>Programming & Tools: HTML, CSS, JavaScript, Git, SQL, basic Python</li>
+        <li>Areas: IT Consulting, Data Analysis, Project Management, Compliance</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year3"></span> Collin Stedman</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year3').textContent = new Date().getFullYear();</script>
+</body>
+</html>

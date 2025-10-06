@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Collin Stedman</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>Contact</h1>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-page">
+    <section>
+      <h2>Get in touch</h2>
+      <p>Email: <a href="mailto:cojosted@iu.edu">cojosted@iu.edu</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/collin-stedman" target="_blank" rel="noopener">Collin Stedman | LinkedIn</a></p>
+      <p>GitHub: <a href="https://github.com/cojosted" target="_blank" rel="noopener">cojosted</a></p>
+
+      <h3>Contact form</h3>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" required>
+        </div>
+
+        <div class="form-row">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$">
+          <span class="error" id="emailError" aria-live="polite"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="8" aria-describedby="pwdHelp">
+          <small id="pwdHelp">Minimum 8 characters.</small>
+        </div>
+
+        <div class="form-row">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8">
+          <span class="error" id="pwdMatchError" aria-live="polite"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year5"></span> Collin Stedman</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year5').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contactForm');
+    const email = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const pwd = document.getElementById('password');
+    const confirmPwd = document.getElementById('confirmPassword');
+    const pwdMatchError = document.getElementById('pwdMatchError');
+
+    function validateEmail() {
+      if (!email.checkValidity()) {
+        emailError.textContent = 'Please enter a valid email address.';
+        return false;
+      }
+      emailError.textContent = '';
+      return true;
+    }
+
+    function validatePasswords() {
+      if (pwd.value.length < 8) {
+        pwdMatchError.textContent = 'Password must be at least 8 characters.';
+        return false;
+      }
+      if (pwd.value !== confirmPwd.value) {
+        pwdMatchError.textContent = 'Passwords do not match.';
+        return false;
+      }
+      pwdMatchError.textContent = '';
+      return true;
+    }
+
+    email.addEventListener('input', validateEmail);
+    pwd.addEventListener('input', validatePasswords);
+    confirmPwd.addEventListener('input', validatePasswords);
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const emailOk = validateEmail();
+      const pwdOk = validatePasswords();
+
+      if (form.checkValidity() && emailOk && pwdOk) {
+        // Normally you would send data to a server. For this assignment, redirect to thank you page.
+        window.location.href = 'thankyou.html';
+      } else {
+        // show native validation bubbles for other missing fields
+        form.reportValidity();
+      }
+    });
+  </script>
+</body>
+</html>
